@@ -328,21 +328,24 @@ class AngleTest extends TestCase
             $seconds = $this->randomSeconds()->value(1),
             $direction = $this->randomDirection()
         );
-        $degrees *= $direction->value;
+        $sign = $direction::COUNTER_CLOCKWISE ? '-' : '';
+        $expected = "{$sign}{$degrees}° {$minutes}\" {$seconds}\"";
+        $actual = (string) $alfa;
+        $message = "The expected angle is $expected but found $actual";
 
         // Act
         $simple_result = $alfa->getValues(precision: 1);
         $associative_result = $alfa->getValues(associative: true, precision: 1);
 
         // Assert
-        $this->assertEquals($degrees,   $simple_result[0]);
-        $this->assertEquals($minutes,   $simple_result[1]);
-        $this->assertEquals($seconds,   $simple_result[2]);
-        $this->assertEquals($direction->value,   $simple_result[3]);
-        $this->assertEquals($degrees,   $associative_result["degrees"]);
-        $this->assertEquals($minutes,   $associative_result["minutes"]);
-        $this->assertEquals($seconds,   $associative_result["seconds"]);
-        $this->assertEquals($direction->value,   $associative_result["direction"]);
+        $this->assertEquals($degrees, $simple_result[0], $message);
+        $this->assertEquals($minutes, $simple_result[1], $message);
+        $this->assertEquals($seconds, $simple_result[2], $message);
+        $this->assertEquals($direction->value,   $simple_result[3], $message);
+        $this->assertEquals($degrees, $associative_result["degrees"], $message);
+        $this->assertEquals($minutes, $associative_result["minutes"], $message);
+        $this->assertEquals($seconds, $associative_result["seconds"], $message);
+        $this->assertEquals($direction->value,   $associative_result["direction"], $message);
     }
 
     #[TestDox("can be casted to SexagesimalDegrees.")]
