@@ -6,3 +6,4 @@ vendor
 compose.*
 **/Dockerfile
 docker
+.env
