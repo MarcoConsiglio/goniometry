@@ -13,7 +13,8 @@
          displayDetailsOnPhpunitDeprecations="true"
          failOnPhpunitDeprecation="true"
          failOnRisky="true"
-         failOnWarning="true">
+         failOnWarning="true"
+         processIsolation="false">
     <testsuites>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
@@ -37,4 +38,7 @@
             <directory>src</directory>
         </include>
     </source>
+    <php>
+        <ini name="memory_limit" value="2G"/>
+    </php>
 </phpunit>
