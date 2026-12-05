@@ -44,7 +44,6 @@ use PHPUnit\Framework\Attributes\UsesTrait;
 
 #[CoversClass(Greater::class)]
 #[UsesClass(Angle::class)]
-#[UsesClass(Angle::class)]
 #[UsesClass(AngleGenerator::class)]
 #[UsesClass(AngleType::class)]
 #[UsesClass(Degrees::class)]

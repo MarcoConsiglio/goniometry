@@ -14,7 +14,8 @@
          failOnPhpunitDeprecation="true"
          failOnRisky="true"
          failOnWarning="true"
-         processIsolation="false">
+         processIsolation="false"
+         displayDetailsOnTestsThatTriggerWarnings="true">
     <testsuites>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>

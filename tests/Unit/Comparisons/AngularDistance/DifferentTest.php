@@ -75,7 +75,6 @@ use PHPUnit\Framework\Attributes\UsesTrait;
 #[UsesClass(RelativeSexadecimalValidator::class)]
 #[UsesClass(Seconds::class)]
 #[UsesClass(SexadecimalAngularDistance::class)]
-#[UsesClass(SexadecimalAngularDistance::class)]
 #[UsesClass(SexadecimalRound::class)]
 #[UsesClass(Sexagesimal::class)]
 #[UsesClass(SexagesimalDegrees::class)]

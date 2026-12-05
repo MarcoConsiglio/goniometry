@@ -26,7 +26,6 @@ use PHPUnit\Framework\MockObject\Stub;
 #[UsesClass(Comparison::class)]
 #[UsesClass(DifferentAngularDistance::class)]
 #[UsesClass(EqualAngularDistance::class)]
-#[UsesClass(EqualAngularDistance::class)]
 #[UsesClass(GreaterAngularDistance::class)]
 #[UsesClass(GreaterOrEqualAngularDistance::class)]
 #[UsesClass(LesserAngularDistance::class)]
