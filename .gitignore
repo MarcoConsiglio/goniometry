@@ -3,7 +3,5 @@
 .vscode
 composer.lock
 vendor
-compose.*
 **/Dockerfile
-docker
 .env

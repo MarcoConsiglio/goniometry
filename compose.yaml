@@ -1,0 +1,17 @@
+services:
+  app:
+    container_name: ${APP_NAME}_app
+    image: ${APP_NAME}:latest
+    build:
+      context: .
+      dockerfile: ./docker/development/Dockerfile
+      target: development
+      args:
+        # UID and GID must be set as environment variables on the host machine
+        USER_ID: ${UID:-1000}
+        GROUP_ID: ${GID:-1000}
+    env_file: .env
+    volumes:
+      - ./:/var/www/html
+      # xDebug config file.
+      - ./docker/development/php/xdebug/config/xdebug.ini:/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini

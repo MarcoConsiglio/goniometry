@@ -7,7 +7,7 @@
 ![Static Badge](https://img.shields.io/badge/Branch%20coverage-100%25-rgb(40%2C167%2C69)?labelColor=%23fff&color=rgb(40%2C167%2C69))
 ![Static Badge](https://img.shields.io/badge/Path%20coverage-99%25-rgb(40%2C167%2C69)?labelColor=%23fff&color=rgb(40%2C167%2C69))
 
-A PHP support for string, decimal, radian and object angles, providing goniometric algebra and comparison between angles.
+A PHP support for string, decimal, radian and object angles, providing goniometric algebra and comparison between angles. [See it at work!](https://goniometry.eu)
 
 # Index
 
@@ -41,6 +41,7 @@ A PHP support for string, decimal, radian and object angles, providing goniometr
     - [Relative sum](#relative-sum)
     - [Absolute sum](#absolute-sum)
 - [FakerPHP support](#fakerphp-support)
+- [Docker development](#docker-development)
 - [API documentation](#api-documentation)
 
 # Requirements
@@ -399,6 +400,20 @@ This library provides support to [FakerPHP](https://fakerphp.org/) through the `
 | `negativeRandomAngularDistance()` | `AngularDistance` | -180° | | | 0° |
 
 Check the [API documentation](#api-documentation) to find out more info about these methods.
+
+# Docker development
+You can use a development environment in a Docker container.
+
+Build the image:
+```bash
+docker compose up --build --detach
+```
+The container will quit immediately.
+
+Launch tests:
+```bash
+docker compose run --rm app vendor/bin/phpunit
+```
 
 # API documentation
 You can read the code documentation in `./docs/html/index.html`.
